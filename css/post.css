@@ -1,0 +1,467 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+/* ─────────────────────────────────────────
+   Reading Progress Bar
+───────────────────────────────────────── */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background-color: #c8ff00;
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ─────────────────────────────────────────
+   Post Page Base
+───────────────────────────────────────── */
+body.post-page {
+  font-family: 'Pretendard', 'NanumSquareNeo', sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─────────────────────────────────────────
+   Sticky Header
+───────────────────────────────────────── */
+.post-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #eeeeee;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+}
+
+.back-link {
+  font-size: 19px;
+  font-weight: 600;
+  color: #111111;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.back-link:hover {
+  opacity: 0.5;
+}
+
+/* ─────────────────────────────────────────
+   Hero Image
+───────────────────────────────────────── */
+.post-hero {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+.post-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─────────────────────────────────────────
+   Article Container
+───────────────────────────────────────── */
+.post-article {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+}
+
+/* ─────────────────────────────────────────
+   Article Header
+───────────────────────────────────────── */
+.post-tag {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 300;
+  color: #888888;
+  margin-bottom: 16px;
+}
+
+.post-heading {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+  color: #111111;
+  margin-top: 16px;
+  margin-bottom: 28px;
+}
+
+.post-byline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 200;
+  color: #888888;
+  margin-bottom: 32px;
+}
+
+.post-byline .dot {
+  color: #cccccc;
+}
+
+.post-divider {
+  border: none;
+  border-top: 1px solid #eeeeee;
+  margin-bottom: 40px;
+}
+
+/* ─────────────────────────────────────────
+   Post Content
+───────────────────────────────────────── */
+.post-content {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: #222222;
+}
+
+.post-content p {
+  margin-bottom: 24px;
+}
+
+.post-content h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111111;
+  margin-top: 80px;
+  margin-bottom: 16px;
+  scroll-margin-top: 80px;
+}
+
+.post-content h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #111111;
+  margin-top: 80px;
+  margin-bottom: 16px;
+  scroll-margin-top: 80px;
+}
+
+.post-content h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111111;
+  margin-top: 30px;
+  margin-bottom: 12px;
+  scroll-margin-top: 80px;
+}
+
+.post-content strong {
+  font-weight: 700;
+  color: #111111;
+}
+
+.post-content ul,
+.post-content ol {
+  padding-left: 24px;
+  margin-bottom: 24px;
+}
+
+.post-content li {
+  margin-bottom: 8px;
+}
+
+.post-content a {
+  color: #111111;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-content a:hover {
+  opacity: 0.6;
+}
+
+.post-content hr {
+  border: none;
+  border-top: 1px solid #eeeeee;
+  margin: 48px 0;
+}
+
+.post-content img {
+  width: 100%;
+  border-radius: 8px;
+  margin: 32px 0;
+}
+
+/* Toss 스타일 북마크 박스 */
+/* h3 섹션 들여쓰기 */
+.post-content .h3-indent {
+  padding-left: 30px;
+  margin-bottom: 24px;
+}
+
+/* Toss 스타일 북마크 박스 */
+.post-content blockquote {
+  margin: 32px 0;
+  padding: 20px 24px;
+  background-color: #f8f8f8;
+  border-radius: 12px;
+  border: none;
+}
+
+.post-content blockquote p {
+  margin-bottom: 0;
+  font-size: 16px;
+  color: #444444;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+/* ─────────────────────────────────────────
+   Responsive Table
+───────────────────────────────────────── */
+.post-content .table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 32px 0;
+  border-radius: 12px;
+  border: 1px solid #eeeeee;
+}
+
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.7;
+  min-width: 480px;
+}
+
+.post-content thead th {
+  background-color: #f4f4f4;
+  color: #111111;
+  font-weight: 700;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  white-space: nowrap;
+}
+
+.post-content tbody td {
+  padding: 14px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid #eeeeee;
+  color: #333333;
+  word-break: keep-all;
+  word-wrap: break-word;
+}
+
+.post-content tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.post-content tbody td:first-child {
+  font-weight: 700;
+  color: #111111;
+  white-space: nowrap;
+  background-color: #fafafa;
+}
+
+@media (max-width: 600px) {
+  .post-content table {
+    font-size: 13px;
+  }
+  .post-content thead th,
+  .post-content tbody td {
+    padding: 10px 12px;
+  }
+}
+
+/* ─────────────────────────────────────────
+   Table of Contents (Left Sidebar)
+───────────────────────────────────────── */
+#toc {
+  display: none;
+  position: fixed;
+  left: 32px;
+  width: 160px;
+  transition: top 0.1s ease;
+}
+
+@media (min-width: 1320px) {
+  #toc {
+    display: block;
+  }
+}
+
+#toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#toc li {
+  margin-bottom: 14px;
+}
+
+#toc a {
+  font-size: 13px;
+  font-weight: 400;
+  color: #cccccc;
+  text-decoration: none;
+  line-height: 1.5;
+  display: block;
+  border-left: 2px solid #eeeeee;
+  padding-left: 12px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#toc a:hover {
+  color: #888888;
+}
+
+#toc a.active {
+  color: #111111;
+  border-left-color: #111111;
+  font-weight: 600;
+}
+
+#toc li.toc-sub {
+  margin-bottom: 10px;
+}
+
+#toc li.toc-sub a {
+  font-size: 12px;
+  padding-left: 20px;
+  border-left: none;
+}
+
+#toc li.toc-sub a.active {
+  border-left: none;
+}
+
+#toc li.toc-sub a::before {
+  content: '·';
+  margin-right: 5px;
+}
+
+/* ─────────────────────────────────────────
+   Related Posts
+───────────────────────────────────────── */
+#related-posts {
+  max-width: 100%;
+  margin: 0;
+  padding: 48px 24px 64px;
+  border-top: 1px solid #eeeeee;
+  background-color: #f5f5f5;
+}
+
+#related-posts > * {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#related-posts h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #888888;
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+
+.related-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #f0f0f0;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.15s ease;
+}
+
+.related-card:last-child {
+  border-bottom: none;
+}
+
+.related-card:hover {
+  opacity: 0.6;
+}
+
+.related-card-body {
+  flex: 1;
+}
+
+.related-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111111;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.related-card-date {
+  font-size: 13px;
+  color: #aaaaaa;
+  font-weight: 300;
+}
+
+/* ─────────────────────────────────────────
+   Scroll To Top Button
+───────────────────────────────────────── */
+#scroll-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 44px;
+  height: 64px;
+  background-color: #111111;
+  color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 999;
+}
+
+#scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#scroll-top:hover {
+  background-color: #333333;
+}
+
+/* ─────────────────────────────────────────
+   Post Footer
+───────────────────────────────────────── */
+.post-footer-nav {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  border-top: 1px solid #eeeeee;
+}
+
+.back-home {
+  font-size: 19px;
+  font-weight: 600;
+  color: #888888;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.back-home:hover {
+  color: #111111;
+}

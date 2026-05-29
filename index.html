@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="아무것도 모르던 머글의 AI 생존기. 비개발자가 AI를 배워가는 솔직한 기록.">
+  <title>HONGJIN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ① HERO SECTION -->
+  <section id="hero">
+    <img src="assets/images/main1.png" class="hero-float hero-float--1" alt="">
+    <img src="assets/images/main2.png" class="hero-float hero-float--2" alt="">
+    <img src="assets/images/smile.png" class="hero-smile" alt="">
+  </section>
+
+  <!-- ② POST LIST SECTION -->
+  <main id="post-list-section">
+    <div class="container">
+      <div id="filter-search-row">
+        <div id="filter-tags"></div>
+        <div id="search-wrap">
+          <input id="search-input" type="search" placeholder="" oninput="setSearch(this.value)" autocomplete="off">
+          <span class="search-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+        </div>
+      </div>
+      <div id="post-list">
+        <!-- JavaScript가 포스트 카드를 여기에 삽입합니다 -->
+      </div>
+      <!-- ③ PAGINATION -->
+      <nav id="pagination" aria-label="페이지 내비게이션"></nav>
+    </div>
+  </main>
+
+  <!-- ④ FOOTER -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <span class="footer-name">홍진희의 HONGJIN</span>
+      <span class="footer-divider">|</span>
+      <a href="#" class="sns-link" target="_blank">Instagram</a>
+      <span class="footer-divider">|</span>
+      <a href="#" class="sns-link" target="_blank">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.querySelectorAll('.hero-float').forEach(img => {
+      const key = 'heroPos_' + img.classList[1];
+
+      // 저장된 위치 복원
+      const saved = localStorage.getItem(key);
+      if (saved) {
+        const { left, top } = JSON.parse(saved);
+        img.style.left = left;
+        img.style.top  = top;
+      }
+
+      function startDrag(clientX, clientY) {
+        const rect = img.getBoundingClientRect();
+        const heroRect = img.parentElement.getBoundingClientRect();
+        const offsetX = clientX - rect.left;
+        const offsetY = clientY - rect.top;
+        img.classList.add('dragging');
+
+        function onMove(clientX, clientY) {
+          const x = clientX - heroRect.left - offsetX;
+          const y = clientY - heroRect.top - offsetY;
+          img.style.left = x + 'px';
+          img.style.top  = y + 'px';
+        }
+        function onEnd() {
+          img.classList.remove('dragging');
+          localStorage.setItem(key, JSON.stringify({ left: img.style.left, top: img.style.top }));
+        }
+        return { onMove, onEnd };
+      }
+
+      // 마우스 드래그
+      img.addEventListener('mousedown', e => {
+        e.preventDefault();
+        const { onMove, onEnd } = startDrag(e.clientX, e.clientY);
+        const onMouseMove = e => onMove(e.clientX, e.clientY);
+        const onMouseUp = () => {
+          onEnd();
+          window.removeEventListener('mousemove', onMouseMove);
+          window.removeEventListener('mouseup', onMouseUp);
+        };
+        window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('mouseup', onMouseUp);
+      });
+
+      // 터치 드래그
+      img.addEventListener('touchstart', e => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const { onMove, onEnd } = startDrag(touch.clientX, touch.clientY);
+        const onTouchMove = e => {
+          const t = e.touches[0];
+          onMove(t.clientX, t.clientY);
+        };
+        const onTouchEnd = () => {
+          onEnd();
+          window.removeEventListener('touchmove', onTouchMove);
+          window.removeEventListener('touchend', onTouchEnd);
+        };
+        window.addEventListener('touchmove', onTouchMove, { passive: false });
+        window.addEventListener('touchend', onTouchEnd);
+      }, { passive: false });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "004",
+    "slug": "004-brand-planner-claude-code",
+    "title": "브랜드 기획자에게 Claude Code가 필요한 이유",
+    "excerpt": "감각만으로 설득이 안 되는 시대. 브랜드 기획자가 Claude Code로 감각을 데이터로 번역하고 아이디어를 즉시 실체화하는 법.",
+    "category": "AI활용기",
+    "date": "2026-05-30"
+  },
+  {
+    "id": "003",
+    "slug": "003-non-developer-claude-code",
+    "title": "코드를 몰라도 괜찮다, 하지만 Claude Code는 알아야 한다",
+    "excerpt": "코드를 몰라도 된다. 하지만 Claude Code는 알아야 한다. 기다리는 사람이 아닌 실행하는 사람이 되는 법.",
+    "category": "AI활용기",
+    "date": "2026-05-30"
+  },
+  {
+    "id": "002",
+    "slug": "002-report-sentence-guide",
+    "title": "보고서 \"문장\" 작성법",
+    "excerpt": "명확하게, 그리고 간결하게. 주어 누락·단어 중복·사족 표현까지 — 보고서 문장을 제대로 쓰는 실전 가이드.",
+    "category": "업무 tip",
+    "date": "2026-05-30"
+  },
+  {
+    "id": "001",
+    "slug": "001-report-writing-guide",
+    "title": "보고서 \"잘\" 작성하는 법",
+    "excerpt": "업무 지시를 받는 순간부터 제출까지. 메시지 도출, 스토리라인, 중간보고까지 현직자가 정리한 보고서 실전 가이드.",
+    "category": "업무 tip",
+    "date": "2026-05-30"
+  }
+]
